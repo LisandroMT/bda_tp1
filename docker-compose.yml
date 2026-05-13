@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  postgres_tp:
+    image: postgres:17-alpine
+    container_name: postgres_db_tp
+    restart: always
+    environment: 
+      POSTGRES_USER: admin 
+      POSTGRES_PASSWORD: admin1234
+      POSTGRES_DB: tp_index
+    ports:
+      - "5435:5432"
+    volumes:
+      - ./data:/var/lib/postgresql/data
+      - ./scripts:/docker-entrypoint-initdb.d
